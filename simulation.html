@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MBA-309C | Interactive Forecasting & Stationarity Explorer</title>
+  <title>MBA-309C | Interactive Forecasting &amp; Stationarity Explorer</title>
   <style>
     :root {
       --navy: #1B365D;
@@ -27,9 +27,9 @@
       --radius: 10px;
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
     body {
-      margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", "Kohinoor Bangla", "Nirmala UI", sans-serif;
       background: var(--bg);
       color: var(--ink);
@@ -39,7 +39,7 @@
     /* Header */
     .topbar {
       background: linear-gradient(120deg, var(--navy-dark), var(--navy) 55%, var(--steel));
-      color: #fff;
+      color: #ffffff;
       padding: 16px 20px;
       border-bottom: 3px solid var(--ochre);
     }
@@ -63,7 +63,7 @@
     }
     .brand h1 {
       margin: 0;
-      font-size: clamp(18px, 2.6vw, 24px);
+      font-size: 22px;
       font-weight: 700;
     }
     .nav-actions {
@@ -72,19 +72,17 @@
       align-items: center;
       gap: 8px;
     }
-    .nav-link, .pill-btn {
-      border: 1px solid rgba(255,255,255,0.3);
-      background: rgba(255,255,255,0.1);
-      color: #fff;
-      padding: 6px 12px;
+    .pill-btn {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      padding: 7px 13px;
       border-radius: 6px;
       font-size: 12.5px;
       font-weight: 600;
-      text-decoration: none;
       cursor: pointer;
-      transition: background 0.15s ease;
     }
-    .nav-link:hover, .pill-btn:hover { background: rgba(255,255,255,0.22); }
+    .pill-btn:hover { background: rgba(255, 255, 255, 0.24); }
     .pill-btn.active {
       background: #F59E0B;
       border-color: #F59E0B;
@@ -104,7 +102,7 @@
       margin-bottom: 16px;
     }
     .tab-btn {
-      padding: 9px 16px;
+      padding: 10px 16px;
       border-radius: 8px;
       border: 1px solid var(--line);
       background: var(--card);
@@ -112,16 +110,16 @@
       font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
     }
     .tab-btn.active {
       background: var(--navy);
-      color: #fff;
+      color: #ffffff;
       border-color: var(--navy);
     }
     .hidden { display: none !important; }
 
-    /* Cards & Layout */
+    /* Cards & Responsive Grid (min-width: 0 prevents canvas overflow) */
     .card {
       background: var(--card);
       border: 1px solid var(--line);
@@ -129,6 +127,7 @@
       box-shadow: var(--shadow);
       padding: 16px 18px;
       margin-bottom: 16px;
+      min-width: 0;
     }
     .card-title {
       margin: 0 0 10px;
@@ -143,12 +142,13 @@
     }
     .lab-grid {
       display: grid;
-      grid-template-columns: 310px 1fr;
+      grid-template-columns: 310px minmax(0, 1fr);
       gap: 16px;
       align-items: start;
     }
+    .lab-grid > * { min-width: 0; }
     @media (max-width: 940px) {
-      .lab-grid { grid-template-columns: 1fr; }
+      .lab-grid { grid-template-columns: minmax(0, 1fr); }
     }
 
     /* Controls */
@@ -172,12 +172,12 @@
       color: var(--navy);
       padding: 2px 8px;
       border-radius: 999px;
-      font-variant-numeric: tabular-nums;
       font-size: 12px;
+      font-weight: 700;
     }
     .seg-btns {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 6px;
     }
     .seg-btn {
@@ -206,7 +206,7 @@
     }
     .toggle-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 6px;
     }
     .toggle-btn {
@@ -222,12 +222,12 @@
     .toggle-btn.active {
       background: var(--teal);
       border-color: var(--teal);
-      color: #fff;
+      color: #ffffff;
     }
     input[type="range"] {
       width: 100%;
-      accent-color: var(--navy);
       cursor: pointer;
+      accent-color: var(--navy);
     }
     .range-ticks {
       display: flex;
@@ -263,7 +263,7 @@
       padding: 7px 11px;
       border-radius: 6px;
       border: 1px solid var(--line);
-      background: #fff;
+      background: #ffffff;
       color: var(--navy);
       font-size: 12px;
       font-weight: 700;
@@ -272,7 +272,7 @@
     .btn:hover { background: #F1F5F9; }
     .btn-primary {
       background: var(--navy);
-      color: #fff;
+      color: #ffffff;
       border-color: var(--navy);
     }
     .btn-primary:hover { background: var(--navy-dark); }
@@ -280,12 +280,12 @@
     /* KPI Strip */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 10px;
       margin-bottom: 14px;
     }
     @media (max-width: 720px) {
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     .kpi {
       background: #F8FAFC;
@@ -293,6 +293,7 @@
       border-left: 4px solid var(--navy);
       border-radius: 8px;
       padding: 10px 12px;
+      min-width: 0;
     }
     .kpi.ma { border-left-color: var(--ochre); }
     .kpi.es { border-left-color: var(--teal); }
@@ -305,11 +306,10 @@
       color: var(--muted);
     }
     .kpi .k-val {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
       color: var(--navy);
-      margin: 2px 0;
-      font-variant-numeric: tabular-nums;
+      margin: 3px 0;
     }
     .kpi .k-sub {
       font-size: 11px;
@@ -330,20 +330,23 @@
     .chart-wrap {
       position: relative;
       width: 100%;
+      min-width: 0;
     }
     canvas {
       display: block;
       width: 100%;
+      max-width: 100%;
+      touch-action: none;
     }
     .tooltip {
       position: absolute;
       pointer-events: none;
-      background: rgba(18, 36, 64, 0.94);
-      color: #fff;
+      background: rgba(18, 36, 64, 0.95);
+      color: #ffffff;
       font-size: 11.5px;
       padding: 8px 10px;
       border-radius: 6px;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
       line-height: 1.45;
       white-space: nowrap;
       z-index: 20;
@@ -390,22 +393,24 @@
     }
     body.bilingual .bn-note { display: block; }
     body.bilingual .bn-inline { display: inline; }
-    .bn-inline { display: none; font-weight: 500; color: var(--steel); }
+    .bn-inline { display: none; font-weight: 500; color: #FDE68A; }
+    .card .bn-inline { color: var(--steel); }
 
     /* Dual Correlograms */
     .dual-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 14px;
     }
     @media (max-width: 780px) {
-      .dual-grid { grid-template-columns: 1fr; }
+      .dual-grid { grid-template-columns: minmax(0, 1fr); }
     }
     .sub-chart-box {
       border: 1px solid var(--line);
       border-radius: 8px;
       padding: 10px 12px;
       background: #FCFDFF;
+      min-width: 0;
     }
     .sub-chart-box h4 {
       margin: 0 0 6px;
@@ -413,20 +418,22 @@
       color: var(--navy);
       display: flex;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
     /* Lab Tasks */
     .task-item {
       border: 1px solid var(--line);
       border-radius: 8px;
-      padding: 10px 12px;
+      padding: 9px 11px;
       margin-bottom: 8px;
       background: #FAFBFD;
     }
     .task-item label {
       display: flex;
-      gap: 8px;
-      font-size: 12.5px;
+      gap: 7px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--navy);
       cursor: pointer;
@@ -452,7 +459,6 @@
       width: 100%;
       border-collapse: collapse;
       font-size: 12px;
-      font-variant-numeric: tabular-nums;
     }
     th, td {
       padding: 7px 9px;
@@ -461,7 +467,7 @@
     }
     th {
       background: var(--navy);
-      color: #fff;
+      color: #ffffff;
       position: sticky;
       top: 0;
       font-size: 11.5px;
@@ -517,8 +523,9 @@
 
     @media print {
       .topbar, .tabs, .no-print, footer { display: none !important; }
-      body { background: #fff; }
-      .card { box-shadow: none; border: 1px solid #999; page-break-inside: avoid; }
+      body { background: #ffffff; }
+      .card { box-shadow: none; border: 1px solid #999999; page-break-inside: avoid; }
+      .bn-note { display: block !important; }
     }
   </style>
 </head>
@@ -527,21 +534,19 @@
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
-      <small>MBA-309C · Business Forecasting Using IT & ITES · Sunrise College</small>
-      <h1>Interactive Forecasting & Stationarity Explorer <span class="bn-inline">(পূর্বাভাস ও স্থিতিশীলতা ল্যাব)</span></h1>
+      <small>MBA-309C · Business Forecasting Using IT &amp; ITES · Sunrise College</small>
+      <h1>Interactive Forecasting &amp; Stationarity Explorer <span class="bn-inline">(পূর্বাভাস ও স্থিতিশীলতা ল্যাব)</span></h1>
     </div>
     <div class="nav-actions">
-      <button id="langToggle" class="pill-btn" type="button" title="Show Bengali–English concept anchors">English / বাংলা–EN</button>
-      <a class="nav-link" href="index.html">Course Portal</a>
-      <a class="nav-link" href="index-bn.html">বাংলা পোর্টাল</a>
+      <button id="langToggle" class="pill-btn" type="button" title="Toggle Bengali-English concept anchors">English / বাংলা–EN</button>
     </div>
   </div>
 </header>
 
 <main class="container">
   <div class="tabs no-print">
-    <button class="tab-btn active" data-tab="lab" type="button">1. Forecasting & Stationarity Lab (Unit III–IV)</button>
-    <button class="tab-btn" data-tab="drill" type="button">2. ACF / PACF Matching Drill & Cheat Sheet (Unit III)</button>
+    <button class="tab-btn active" data-tab="lab" type="button">1. Forecasting &amp; Stationarity Lab (Unit III–IV)</button>
+    <button class="tab-btn" data-tab="drill" type="button">2. ACF / PACF Matching Drill &amp; Cheat Sheet (Unit III)</button>
   </div>
 
   <!-- ===================== TAB 1: FORECASTING LAB ===================== -->
@@ -552,7 +557,7 @@
         <h3 class="card-title">Simulation Controls</h3>
 
         <div class="ctrl-group">
-          <div class="ctrl-label">Sales Dataset <span class="bn-inline">(সময়-সারণী)</span></div>
+          <div class="ctrl-label"><span>Sales Dataset (36 Months)</span> <span class="bn-inline">(সময়-সারণী)</span></div>
           <div class="seg-btns" id="datasetBtns">
             <button class="seg-btn active" data-ds="stationary" type="button">
               Stationary Sales (Constant Mean)
@@ -560,17 +565,17 @@
             </button>
             <button class="seg-btn" data-ds="nonstationary" type="button">
               Non-Stationary Sales (Upward Trend)
-              <span>Steady growth ₹31L → ₹102L · Unit root feel</span>
+              <span>Steady growth ₹31.1L → ₹101.7L</span>
             </button>
             <button class="seg-btn" data-ds="festive" type="button">
               Festive Seasonal + Trend (BLR Retail)
-              <span>Upward trend + October Puja spikes (M10, M22, M34)</span>
+              <span>Trend + October Puja spikes (M10, M22, M34)</span>
             </button>
           </div>
         </div>
 
         <div class="ctrl-group">
-          <div class="ctrl-label">Series View <span class="bn-inline">(রূপান্তর)</span></div>
+          <div class="ctrl-label"><span>Series View</span> <span class="bn-inline">(রূপান্তর)</span></div>
           <div class="toggle-row" id="diffBtns">
             <button class="toggle-btn active" data-diff="0" type="button">Original Level (Yₜ)</button>
             <button class="toggle-btn" data-diff="1" type="button">1st Diff (ΔYₜ, d=1)</button>
@@ -599,11 +604,11 @@
         </div>
 
         <div class="ctrl-group">
-          <div class="ctrl-label">Visible Curves</div>
+          <div class="ctrl-label"><span>Visible Curves</span></div>
           <div class="chk-row">
-            <label><input type="checkbox" id="chkActual" checked /> <span class="swatch" style="background:var(--navy);"></span>Actual</label>
-            <label><input type="checkbox" id="chkMA" checked /> <span class="swatch" style="background:var(--ochre);"></span>MA(k)</label>
-            <label><input type="checkbox" id="chkES" checked /> <span class="swatch" style="background:var(--teal);"></span>ES(α)</label>
+            <label><input type="checkbox" id="chkActual" checked="checked" /> <span class="swatch" style="background:var(--navy);"></span>Actual</label>
+            <label><input type="checkbox" id="chkMA" checked="checked" /> <span class="swatch" style="background:var(--ochre);"></span>MA(k)</label>
+            <label><input type="checkbox" id="chkES" checked="checked" /> <span class="swatch" style="background:var(--teal);"></span>ES(α)</label>
           </div>
         </div>
 
@@ -615,19 +620,19 @@
           </div>
         </div>
 
-        <!-- Guided Week 5 Tasks (Action A1) -->
+        <!-- Week 5 Guided Lab Tasks -->
         <div class="ctrl-group">
-          <div class="ctrl-label">Week 5 Guided Lab Tasks (CO3)</div>
+          <div class="ctrl-label"><span>Week 5 Guided Lab Tasks (CO3)</span></div>
           <div class="task-item">
             <label><input type="checkbox" id="t1" /> Task 1: Compare bias on Stationary vs. Non-Stationary</label>
-            <input type="text" placeholder="Note what happened to RMSE & Bias..." />
+            <input type="text" placeholder="Note what happened to RMSE &amp; Bias..." />
           </div>
           <div class="task-item">
             <label><input type="checkbox" id="t2" /> Task 2: Drag α from 0.15 → 0.85 on Trending Sales</label>
             <input type="text" placeholder="Which α reduced lag most? Why?" />
           </div>
           <div class="task-item">
-            <label><input type="checkbox" id="t3" /> Task 3: Toggle 1st Diff (ΔYₜ) & inspect ACF lag spikes</label>
+            <label><input type="checkbox" id="t3" /> Task 3: Toggle 1st Diff (ΔYₜ) &amp; inspect ACF lag spikes</label>
             <input type="text" placeholder="Did slow ACF decay disappear?" />
           </div>
         </div>
@@ -639,10 +644,10 @@
         <div class="kpi-grid">
           <div class="kpi">
             <div class="k-lbl">Diagnostic Heuristic</div>
-            <div class="k-val" id="kpiStatBadge" style="font-size:15px; margin:5px 0;">
+            <div class="k-val" id="kpiStatBadge" style="font-size:14px; margin:5px 0;">
               <span class="badge badge-green">Likely Stationary</span>
             </div>
-            <div class="k-sub" id="kpiStatSub">1H Mean: 49.96 | 2H Mean: 49.56</div>
+            <div class="k-sub" id="kpiStatSub">1H Mean: — | 2H Mean: —</div>
           </div>
           <div class="kpi ma">
             <div class="k-lbl" id="kpiMALbl">MA(3) RMSE</div>
@@ -657,15 +662,15 @@
           <div class="kpi best">
             <div class="k-lbl">Lower-Error Method</div>
             <div class="k-val" id="kpiBest">—</div>
-            <div class="k-sub" id="kpiBiasNote">Mean Bias (Act − Fcst)</div>
+            <div class="k-sub" id="kpiBiasNote">MAPE / MAE</div>
           </div>
         </div>
 
         <!-- Primary Forecast Canvas Card -->
         <div class="card">
           <div class="card-title">
-            <span id="mainChartTitle">Sales Series & One-Step-Ahead Forecasts (₹ Lakhs)</span>
-            <span class="muted-small">Hover over chart for period details · Dashed tail = t+1 forecast</span>
+            <span id="mainChartTitle">Sales Series &amp; One-Step-Ahead Forecasts (₹ Lakhs)</span>
+            <span class="muted-small">Hover/touch chart for details · Dashed tail = t+1 forecast</span>
           </div>
           <div class="chart-wrap">
             <canvas id="mainCanvas" height="330"></canvas>
@@ -687,28 +692,28 @@
         <!-- Live Sample ACF & PACF Card -->
         <div class="card">
           <div class="card-title">
-            <span>Live Sample Correlograms: ACF & PACF (Lags 1–12) <span class="bn-inline">(স্ব-সহসম্বন্ধ ও আংশিক স্ব-সহসম্বন্ধ)</span></span>
+            <span>Live Sample Correlograms: ACF &amp; PACF (Lags 1–12) <span class="bn-inline">(স্ব-সহসম্বন্ধ ও আংশিক স্ব-সহসম্বন্ধ)</span></span>
             <span class="muted-small" id="ciLabel">95% CI Band: ±0.33 (1.96 / √n)</span>
           </div>
           <div class="dual-grid">
             <div class="sub-chart-box">
               <h4><span>ACF — Autocorrelation</span><span class="muted-small">Identifies MA(q) / Non-Stationarity</span></h4>
-              <canvas id="acfCanvas" height="200"></canvas>
+              <div class="chart-wrap"><canvas id="acfCanvas" height="200"></canvas></div>
             </div>
             <div class="sub-chart-box">
               <h4><span>PACF — Partial Autocorrelation</span><span class="muted-small">Identifies AR(p) Order</span></h4>
-              <canvas id="pacfCanvas" height="200"></canvas>
+              <div class="chart-wrap"><canvas id="pacfCanvas" height="200"></canvas></div>
             </div>
           </div>
           <p class="muted-small" style="margin:8px 0 0;">
-            <strong>Method note:</strong> Sample diagnostic indicator above compares half-means and lag-1/2 ACF persistence as an intuitive classroom heuristic. Confirm formal stationarity in <strong>EViews / RStudio</strong> using the Augmented Dickey-Fuller (ADF) and KPSS tests.
+            <strong>Method note:</strong> Sample diagnostic badge compares split-half means and lag-1/2 ACF persistence as an intuitive classroom heuristic. Confirm formal stationarity in <strong>EViews / RStudio</strong> using Augmented Dickey-Fuller (ADF) and KPSS tests.
           </p>
         </div>
 
         <!-- Collapsible Data Table -->
         <div class="card">
           <div class="card-title">
-            <span>Period-by-Period Data, Forecasts & Errors</span>
+            <span>Period-by-Period Data, Forecasts &amp; Errors</span>
             <button id="toggleTableBtn" class="btn no-print" type="button">Show Table</button>
           </div>
           <div id="dataTableWrap" class="table-scroll hidden">
@@ -734,4 +739,1115 @@
   <!-- ===================== TAB 2: ACF/PACF MATCHING DRILL ===================== -->
   <section id="tab-drill" class="hidden">
     <div class="card">
-      <div class="
+      <div class="drill-controls no-print">
+        <div>
+          <h3 class="card-title" style="margin:0;">Live Visual Matching Drill: Identify (p, d, q) from ACF &amp; PACF Spikes</h3>
+          <span class="muted-small">10-minute Unit III warm-up drill supporting Exit Ticket feedback &amp; CO3 mastery.</span>
+        </div>
+        <div class="btn-row">
+          <button id="drillExploreBtn" class="btn btn-primary" type="button">Explore Mode</button>
+          <button id="drillQuizBtn" class="btn" type="button">Quiz Mode (Hide Label)</button>
+          <button id="printCheatBtn" class="btn" type="button">Print Cheat Sheet</button>
+        </div>
+      </div>
+
+      <!-- Explore Buttons -->
+      <div id="exploreBar" class="btn-row no-print" style="margin-bottom:12px;">
+        <button class="btn btn-primary drill-preset" data-preset="ar1" type="button">AR(1) · φ = 0.75</button>
+        <button class="btn drill-preset" data-preset="ma1" type="button">MA(1) · θ = 0.70</button>
+        <button class="btn drill-preset" data-preset="wn" type="button">White Noise (0, 0, 0)</button>
+        <button class="btn drill-preset" data-preset="rw" type="button">Non-Stationary Trend</button>
+      </div>
+
+      <!-- Quiz Prompt -->
+      <div id="quizBar" class="quiz-box hidden no-print">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <strong>Look at the ACF and PACF spikes below. Which process generated this pattern?</strong>
+          <span class="badge badge-amber" id="quizScore">Score: 0 / 0</span>
+        </div>
+        <div class="quiz-options">
+          <button class="btn quiz-ans" data-ans="ar1" type="button">AR(1) Process</button>
+          <button class="btn quiz-ans" data-ans="ma1" type="button">MA(1) Process</button>
+          <button class="btn quiz-ans" data-ans="wn" type="button">White Noise</button>
+          <button class="btn quiz-ans" data-ans="rw" type="button">Non-Stationary (Needs d = 1)</button>
+          <button class="btn btn-primary" id="quizNextBtn" type="button">Next Pattern →</button>
+        </div>
+        <div id="quizFeedback" class="feedback hidden"></div>
+      </div>
+
+      <div class="dual-grid">
+        <div class="sub-chart-box">
+          <h4><span>ACF Correlogram</span><span class="muted-small">Lags 1–12</span></h4>
+          <div class="chart-wrap"><canvas id="drillAcfCanvas" height="220"></canvas></div>
+        </div>
+        <div class="sub-chart-box">
+          <h4><span>PACF Correlogram</span><span class="muted-small">Lags 1–12</span></h4>
+          <div class="chart-wrap"><canvas id="drillPacfCanvas" height="220"></canvas></div>
+        </div>
+      </div>
+
+      <div class="insight" id="drillExplain">
+        <div id="drillExplainEn"></div>
+        <div class="bn-note" id="drillExplainBn"></div>
+      </div>
+    </div>
+
+    <!-- 1-Page Bilingual Cheat Sheet -->
+    <div class="card">
+      <h3 class="card-title">
+        <span>1-Page Bilingual Cheat Sheet: Box-Jenkins ACF / PACF &amp; ADF Decision Guide</span>
+        <span class="muted-small">English + বাংলা (Parenthetical Anchor)</span>
+      </h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th class="left">Process / Pattern</th>
+              <th class="left">ACF Signature (স্ব-সহসম্বন্ধ)</th>
+              <th class="left">PACF Signature (আংশিক স্ব-সহসম্বন্ধ)</th>
+              <th>Suggested Order</th>
+              <th class="left">Plain-Language Anchor (বাংলা–English)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="left"><strong>AR(p)</strong><br /><span class="muted-small">Autoregressive</span></td>
+              <td class="left">Decays gradually (exponentially or damped sine wave)</td>
+              <td class="left"><strong>Sharp cutoff after lag p</strong></td>
+              <td><strong>(p, 0, 0)</strong></td>
+              <td class="left">আজকের বিক্রয় সরাসরি আগের <em>p</em> মাসের বিক্রয়ের ওপর নির্ভরশীল; PACF-এ লাগ <em>p</em>-এর পর স্পাইক বন্ধ হয়।</td>
+            </tr>
+            <tr>
+              <td class="left"><strong>MA(q)</strong><br /><span class="muted-small">Moving Average</span></td>
+              <td class="left"><strong>Sharp cutoff after lag q</strong></td>
+              <td class="left">Decays gradually / alternates toward 0</td>
+              <td><strong>(0, 0, q)</strong></td>
+              <td class="left">আজকের মান আগের <em>q</em> মাসের অপ্রত্যাশিত শক (error)-এর প্রভাব রাখে; ACF-এ লাগ <em>q</em>-এর পর স্পাইক থেমে যায়।</td>
+            </tr>
+            <tr>
+              <td class="left"><strong>ARMA(p, q)</strong></td>
+              <td class="left">Tails off gradually</td>
+              <td class="left">Tails off gradually</td>
+              <td><strong>(p, 0, q)</strong></td>
+              <td class="left">উভয় প্লটেই ধীরে ধীরে কমলে AR এবং MA একসাথে থাকে; AIC/BIC কমিয়ে সেরা মডেল বেছে নিতে হয়।</td>
+            </tr>
+            <tr>
+              <td class="left"><strong>White Noise</strong></td>
+              <td class="left">All spikes inside ±1.96/√n bands</td>
+              <td class="left">All spikes inside ±1.96/√n bands</td>
+              <td><strong>(0, 0, 0)</strong></td>
+              <td class="left">সম্পূর্ণ এলোমেলো (random); কোনো প্যাটার্ন নেই। ভালো ARIMA মডেলের residuals White Noise হওয়া উচিত।</td>
+            </tr>
+            <tr>
+              <td class="left"><strong>Non-Stationary</strong><br /><span class="muted-small">Trend / Unit Root</span></td>
+              <td class="left">Very high spikes (0.8–0.9+), decaying <strong>very slowly</strong></td>
+              <td class="left">Huge spike near 1 at lag 1</td>
+              <td><strong>Diff d = 1</strong></td>
+              <td class="left">সময়-সারণীর গড় (Mean) স্থির নয় (অস্থিতিশীল)। আগে 1st Difference (ΔYₜ) নিয়ে আবার ADF পরীক্ষা করতে হবে।</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="insight" style="margin-top:12px;">
+        <strong>ADF Unit Root Test Rule (Unit IV):</strong> Null Hypothesis <strong>H₀: Series has a unit root (Non-Stationary)</strong> vs. Alternative <strong>H₁: Stationary</strong>. If <strong>p-value &lt; 0.05</strong>, reject H₀ → series is <em>Stationary</em>. If <strong>p-value ≥ 0.05</strong>, fail to reject H₀ → apply 1st differencing (<em>d = 1</em>) and re-test.
+        <div class="bn-note" style="display:block;">
+          <strong>বাংলা টিপস:</strong> কোনো সময়-সারণীর গড় (Mean) এবং ভেদাঙ্ক (Variance) সময়ের সাথে স্থির থাকলে তাকে <strong>স্থিতিশীল (Stationary)</strong> বলে। ADF পরীক্ষায় <strong>p &lt; 0.05</strong> হলে ডেটা স্থিতিশীল; <strong>p ≥ 0.05</strong> হলে অস্থিতিশীল — তাই <strong>1st Difference (d = 1)</strong> করতে হবে।
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  MBA-309C · Zero-Dependency Offline HTML5 Canvas Lab · Pure ES5 Vanilla JS · Responsive Classroom &amp; GitHub Pages Ready
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var DEFAULT_DATA = {
+    stationary: [
+      52.0, 51.0, 46.7, 46.1, 46.3, 47.8, 51.9, 49.7, 48.1, 49.4, 53.9, 49.3,
+      47.7, 56.7, 47.6, 51.6, 52.8, 50.6, 49.5, 54.0, 50.5, 52.1, 50.0, 55.1,
+      47.5, 46.5, 47.6, 49.8, 49.4, 50.5, 48.2, 51.6, 46.0, 46.5, 49.3, 48.0
+    ],
+    nonstationary: [
+      31.1, 37.7, 37.1, 40.5, 39.1, 45.2, 45.5, 49.5, 47.8, 47.2, 53.8, 57.9,
+      55.7, 60.8, 55.1, 63.3, 63.2, 65.6, 67.6, 71.2, 70.8, 76.9, 69.8, 72.6,
+      74.9, 82.0, 82.3, 82.6, 83.7, 88.0, 91.1, 92.4, 93.6, 94.4, 95.4, 101.7
+    ],
+    festive: [
+      30.6, 36.0, 35.9, 36.8, 37.1, 39.3, 40.5, 41.9, 49.6, 57.0, 50.1, 49.7,
+      43.6, 46.7, 45.0, 50.2, 52.9, 51.7, 54.5, 56.6, 58.9, 71.7, 64.4, 61.0,
+      57.4, 57.1, 58.7, 64.5, 65.8, 65.6, 66.0, 64.7, 70.1, 80.8, 74.8, 70.2
+    ]
+  };
+
+  var DRILL_PATTERNS = {
+    ar1: {
+      name: "AR(1) Process (φ = 0.75)",
+      acf: [0.75, 0.56, 0.42, 0.32, 0.24, 0.18, 0.13, 0.10, 0.08, 0.06, 0.04, 0.03],
+      pacf: [0.75, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00],
+      ci: 0.22,
+      explainEn: "<strong>AR(1) Signature:</strong> ACF decays smoothly like a geometric curve (0.75, 0.56, 0.42…), while <strong>PACF cuts off sharply after lag 1</strong>. Suggested order: <strong>ARIMA(1, 0, 0)</strong>.",
+      explainBn: "বাংলা ব্যাখ্যা: ACF ধীরে ধীরে কমছে, কিন্তু PACF কেবল Lag 1-এ বড় স্পাইক দেখিয়ে হঠাৎ বন্ধ হয়ে গেছে — তাই এটি AR(1) বা ARIMA(1,0,0)।"
+    },
+    ma1: {
+      name: "MA(1) Process (θ = 0.70)",
+      acf: [0.47, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00],
+      pacf: [0.47, -0.28, 0.19, -0.13, 0.09, -0.06, 0.04, -0.03, 0.02, -0.01, 0.01, -0.01],
+      ci: 0.22,
+      explainEn: "<strong>MA(1) Signature:</strong> <strong>ACF cuts off sharply after lag 1</strong> (0.47 then 0), while PACF alternates in sign (+, −, +, −) and decays toward zero. Suggested order: <strong>ARIMA(0, 0, 1)</strong>.",
+      explainBn: "বাংলা ব্যাখ্যা: ACF কেবল Lag 1-এ স্পাইক দেখিয়েই শূন্যে নেমে গেছে, আর PACF উল্টো-পাল্টা (+, −) হয়ে ধীরে ধীরে কমছে — তাই এটি MA(1) বা ARIMA(0,0,1)।"
+    },
+    wn: {
+      name: "White Noise — ARIMA(0, 0, 0)",
+      acf: [0.05, -0.08, 0.11, -0.04, 0.07, -0.09, 0.03, -0.06, 0.10, -0.05, 0.04, -0.07],
+      pacf: [0.05, -0.08, 0.12, -0.05, 0.09, -0.11, 0.04, -0.04, 0.08, -0.06, 0.05, -0.08],
+      ci: 0.22,
+      explainEn: "<strong>White Noise Signature:</strong> Every ACF and PACF spike sits well inside the ±1.96/√n confidence bands. There is no predictable autocorrelation left—ideal behavior for <em>residuals</em> of a good ARIMA model.",
+      explainBn: "বাংলা ব্যাখ্যা: ACF ও PACF-এর সবকটি স্পাইক নীল ড্যাশ করা সীমার ভেতরে আছে। অর্থাৎ কোনো অবশিষ্ট প্যাটার্ন নেই (White Noise)।"
+    },
+    rw: {
+      name: "Non-Stationary Trend (Needs Differencing d = 1)",
+      acf: [0.89, 0.81, 0.73, 0.65, 0.57, 0.49, 0.40, 0.35, 0.27, 0.20, 0.12, 0.07],
+      pacf: [0.89, -0.04, -0.05, -0.02, -0.04, -0.02, -0.07, 0.09, -0.06, -0.04, -0.07, 0.04],
+      ci: 0.33,
+      explainEn: "<strong>Non-Stationary Signature:</strong> ACF starts near 0.90 and decays <em>very slowly</em> across many lags, with PACF showing a massive spike near 1 at lag 1. Take the <strong>1st difference (ΔYₜ, d = 1)</strong> and confirm with an ADF test before fitting ARMA.",
+      explainBn: "বাংলা ব্যাখ্যা: ACF খুব উঁচু (০.৮৯) এবং অনেকগুলো লাগ ধরে অত্যন্ত ধীরে ধীরে কমছে। এর অর্থ ডেটা অস্থিতিশীল (Non-Stationary) — আগে 1st Difference (d = 1) করতে হবে।"
+    }
+  };
+
+  var state = {
+    ds: "stationary",
+    diff: 0,
+    alpha: 0.40,
+    k: 3,
+    showActual: true,
+    showMA: true,
+    showES: true,
+    bilingual: false,
+    raw: {
+      stationary: DEFAULT_DATA.stationary.slice(0),
+      nonstationary: DEFAULT_DATA.nonstationary.slice(0),
+      festive: DEFAULT_DATA.festive.slice(0)
+    },
+    chartMeta: null,
+    drillMode: "explore",
+    drillPreset: "ar1",
+    quizTarget: "ar1",
+    quizAnswered: false,
+    quizScore: 0,
+    quizTotal: 0,
+    activeTab: "lab"
+  };
+
+  // Safe DOM helpers (ES5)
+  function byId(id) { return document.getElementById(id); }
+
+  function hasClass(el, cls) {
+    if (!el) return false;
+    return (" " + el.className + " ").indexOf(" " + cls + " ") > -1;
+  }
+
+  function addClass(el, cls) {
+    if (el && !hasClass(el, cls)) {
+      el.className = (el.className ? el.className + " " : "") + cls;
+    }
+  }
+
+  function removeClass(el, cls) {
+    if (!el) return;
+    el.className = (" " + el.className + " ").replace(new RegExp("\\s+" + cls + "\\s+", "g"), " ").replace(/^\s+|\s+$/g, "");
+  }
+
+  function toggleClass(el, cls, force) {
+    var shouldAdd = (typeof force === "boolean") ? force : !hasClass(el, cls);
+    if (shouldAdd) addClass(el, cls);
+    else removeClass(el, cls);
+    return shouldAdd;
+  }
+
+  // Math helpers
+  function mean(arr) {
+    var s = 0;
+    for (var i = 0; i < arr.length; i++) s += arr[i];
+    return arr.length ? s / arr.length : 0;
+  }
+
+  function signedNum(val, decimals) {
+    return (val >= 0 ? "+" : "") + val.toFixed(decimals);
+  }
+
+  function gaussian() {
+    var u = 0, v = 0;
+    while (u === 0) u = Math.random();
+    while (v === 0) v = Math.random();
+    return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+  }
+
+  function generateSample(ds) {
+    var n = 36, out = [];
+    var seasonal = [-3.0, -2.5, -1.0, 0.5, 1.0, -1.5, -1.0, 0.5, 4.5, 15.0, 5.5, 1.5];
+    for (var i = 0; i < n; i++) {
+      var t = i + 1;
+      var val;
+      if (ds === "stationary") {
+        val = 50 + gaussian() * 3.0;
+      } else if (ds === "nonstationary") {
+        val = 32 + 1.85 * t + gaussian() * 2.2;
+      } else {
+        val = 35 + 0.95 * t + seasonal[i % 12] + gaussian() * 1.5;
+      }
+      out.push(Math.round(val * 10) / 10);
+    }
+    return out;
+  }
+
+  function calcMA(y, k) {
+    var n = y.length;
+    var f = [];
+    var i, j, s;
+    for (i = 0; i < n; i++) f.push(null);
+
+    var sumSq = 0, sumErr = 0, sumAbs = 0, count = 0;
+    var sumApe = 0, mapeCount = 0;
+    for (i = k; i < n; i++) {
+      s = 0;
+      for (j = i - k; j < i; j++) s += y[j];
+      f[i] = s / k;
+      var err = y[i] - f[i];
+      sumSq += err * err;
+      sumErr += err;
+      sumAbs += Math.abs(err);
+      count++;
+      if (Math.abs(y[i]) > 1e-6) {
+        sumApe += Math.abs(err) / Math.abs(y[i]);
+        mapeCount++;
+      }
+    }
+
+    var ns = 0;
+    for (j = n - k; j < n; j++) ns += y[j];
+    var nextF = ns / k;
+
+    return {
+      f: f,
+      nextF: nextF,
+      rmse: count ? Math.sqrt(sumSq / count) : 0,
+      bias: count ? sumErr / count : 0,
+      mae: count ? sumAbs / count : 0,
+      mape: mapeCount ? (sumApe / mapeCount) * 100 : null
+    };
+  }
+
+  function calcES(y, alpha) {
+    var n = y.length;
+    var f = [y[0]];
+    var sumSq = 0, sumErr = 0, sumAbs = 0, count = 0;
+    var sumApe = 0, mapeCount = 0;
+
+    for (var i = 1; i < n; i++) {
+      f[i] = alpha * y[i - 1] + (1 - alpha) * f[i - 1];
+      var err = y[i] - f[i];
+      sumSq += err * err;
+      sumErr += err;
+      sumAbs += Math.abs(err);
+      count++;
+      if (Math.abs(y[i]) > 1e-6) {
+        sumApe += Math.abs(err) / Math.abs(y[i]);
+        mapeCount++;
+      }
+    }
+
+    var nextF = alpha * y[n - 1] + (1 - alpha) * f[n - 1];
+
+    return {
+      f: f,
+      nextF: nextF,
+      rmse: count ? Math.sqrt(sumSq / count) : 0,
+      bias: count ? sumErr / count : 0,
+      mae: count ? sumAbs / count : 0,
+      mape: mapeCount ? (sumApe / mapeCount) * 100 : null
+    };
+  }
+
+  function calcACF(y, maxLag) {
+    var n = y.length;
+    var mu = mean(y);
+    var denom = 0;
+    var i, lag;
+    for (i = 0; i < n; i++) denom += (y[i] - mu) * (y[i] - mu);
+
+    var out = [];
+    if (denom < 1e-12) {
+      for (i = 0; i < maxLag; i++) out.push(0);
+      return out;
+    }
+
+    for (lag = 1; lag <= maxLag; lag++) {
+      var num = 0;
+      for (i = lag; i < n; i++) num += (y[i] - mu) * (y[i - lag] - mu);
+      out.push(num / denom);
+    }
+    return out;
+  }
+
+  // Durbin-Levinson recursion for sample PACF
+  function calcPACF(acfs) {
+    var L = acfs.length;
+    var r = [1];
+    var i, k, j;
+    for (i = 0; i < L; i++) r.push(acfs[i]);
+
+    var phi = [];
+    for (i = 0; i <= L; i++) {
+      var row = [];
+      for (j = 0; j <= L; j++) row.push(0);
+      phi.push(row);
+    }
+
+    var pacf = [];
+    phi[1][1] = r[1];
+    pacf.push(phi[1][1]);
+
+    for (k = 2; k <= L; k++) {
+      var num = r[k];
+      var den = 1;
+      for (j = 1; j < k; j++) {
+        num -= phi[k - 1][j] * r[k - j];
+        den -= phi[k - 1][j] * r[j];
+      }
+      var val = Math.abs(den) > 1e-12 ? num / den : 0;
+      if (val > 1) val = 1;
+      if (val < -1) val = -1;
+      phi[k][k] = val;
+      for (j = 1; j < k; j++) {
+        phi[k][j] = phi[k - 1][j] - val * phi[k - 1][k - j];
+      }
+      pacf.push(val);
+    }
+    return pacf;
+  }
+
+  function getActiveSeries() {
+    var base = state.raw[state.ds];
+    var labels = [];
+    var i;
+    if (state.diff === 0) {
+      for (i = 0; i < base.length; i++) labels.push("M" + (i + 1));
+      return {
+        y: base.slice(0),
+        labels: labels,
+        nextLabel: "M" + (base.length + 1),
+        unitLabel: "₹ Lakhs"
+      };
+    }
+    var dy = [];
+    for (i = 1; i < base.length; i++) {
+      dy.push(Math.round((base[i] - base[i - 1]) * 100) / 100);
+      labels.push("M" + (i + 1));
+    }
+    return {
+      y: dy,
+      labels: labels,
+      nextLabel: "M" + (base.length + 1) + " Δ",
+      unitLabel: "Δ ₹ Lakhs"
+    };
+  }
+
+  // Safe DPR Canvas Preparation
+  function prepCanvas(canvas, cssHeight) {
+    if (!canvas || !canvas.parentElement) return null;
+    var w = canvas.parentElement.clientWidth || canvas.clientWidth || 300;
+    if (w < 80) w = 300;
+    var dpr = window.devicePixelRatio || 1;
+    if (dpr > 2) dpr = 2;
+    canvas.style.width = "100%";
+    canvas.style.height = cssHeight + "px";
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(cssHeight * dpr);
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return null;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, cssHeight);
+    return { ctx: ctx, w: w, h: cssHeight };
+  }
+
+  function drawMainChart(hoverIdx) {
+    var canvas = byId("mainCanvas");
+    var setup = prepCanvas(canvas, 330);
+    if (!setup) return;
+    var ctx = setup.ctx, w = setup.w, h = setup.h;
+
+    var ser = getActiveSeries();
+    var y = ser.y;
+    var n = y.length;
+    var ma = calcMA(y, state.k);
+    var es = calcES(y, state.alpha);
+    var allLabels = ser.labels.concat([ser.nextLabel]);
+    var totalPts = n + 1;
+
+    var vals = y.slice(0);
+    var i;
+    if (state.showMA) {
+      for (i = 0; i < ma.f.length; i++) if (ma.f[i] !== null) vals.push(ma.f[i]);
+      vals.push(ma.nextF);
+    }
+    if (state.showES) {
+      for (i = 0; i < es.f.length; i++) if (es.f[i] !== null) vals.push(es.f[i]);
+      vals.push(es.nextF);
+    }
+
+    var yMin = Math.min.apply(null, vals);
+    var yMax = Math.max.apply(null, vals);
+    var span = Math.max(4, yMax - yMin);
+    yMin = yMin - span * 0.12;
+    yMax = yMax + span * 0.14;
+
+    var pad = { l: 50, r: 66, t: 22, b: 36 };
+    var pw = Math.max(100, w - pad.l - pad.r);
+    var ph = Math.max(100, h - pad.t - pad.b);
+
+    function xAt(idx) { return pad.l + (idx / (totalPts - 1)) * pw; }
+    function yAt(v) { return pad.t + ((yMax - v) / (yMax - yMin)) * ph; }
+
+    // Forecast zone shading
+    var fxStart = xAt(n - 1);
+    ctx.fillStyle = "rgba(245, 158, 11, 0.09)";
+    ctx.fillRect(fxStart, pad.t, xAt(n) - fxStart, ph);
+    ctx.save();
+    if (ctx.setLineDash) ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = "#CBD5E1";
+    ctx.beginPath();
+    ctx.moveTo(fxStart, pad.t);
+    ctx.lineTo(fxStart, h - pad.b);
+    ctx.stroke();
+    ctx.restore();
+
+    // Gridlines + Y ticks
+    ctx.font = "11px sans-serif";
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+    for (var t = 0; t <= 5; t++) {
+      var val = yMin + (t / 5) * (yMax - yMin);
+      var yy = yAt(val);
+      ctx.strokeStyle = "#E8EEF3";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad.l, yy);
+      ctx.lineTo(w - pad.r, yy);
+      ctx.stroke();
+      ctx.fillStyle = "#64748B";
+      ctx.fillText(val.toFixed(1), pad.l - 7, yy);
+    }
+
+    // X ticks
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+    var step = n > 24 ? 5 : 4;
+    for (i = 0; i < totalPts; i++) {
+      if (i === 0 || i === totalPts - 1 || i % step === 0) {
+        ctx.fillStyle = i === totalPts - 1 ? "#B45309" : "#64748B";
+        ctx.font = i === totalPts - 1 ? "bold 11px sans-serif" : "11px sans-serif";
+        ctx.fillText(allLabels[i], xAt(i), h - pad.b + 9);
+      }
+    }
+
+    // Series mean line
+    var mu = mean(y);
+    ctx.save();
+    if (ctx.setLineDash) ctx.setLineDash([6, 5]);
+    ctx.strokeStyle = "#94A3B8";
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(pad.l, yAt(mu));
+    ctx.lineTo(w - pad.r, yAt(mu));
+    ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = "#64748B";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "bottom";
+    ctx.font = "10.5px sans-serif";
+    ctx.fillText("Mean " + mu.toFixed(1), pad.l + 6, yAt(mu) - 3);
+
+    function plotSeries(arr, color, lw, nextVal, drawDots) {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = lw;
+      ctx.beginPath();
+      var started = false;
+      for (var p = 0; p < n; p++) {
+        if (arr[p] === null) continue;
+        var xx = xAt(p), yy = yAt(arr[p]);
+        if (!started) { ctx.moveTo(xx, yy); started = true; }
+        else ctx.lineTo(xx, yy);
+      }
+      ctx.stroke();
+
+      if (nextVal !== null) {
+        ctx.save();
+        if (ctx.setLineDash) ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.moveTo(xAt(n - 1), yAt(arr[n - 1] !== null ? arr[n - 1] : y[n - 1]));
+        ctx.lineTo(xAt(n), yAt(nextVal));
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(xAt(n), yAt(nextVal), 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
+
+      if (drawDots) {
+        for (var d = 0; d < n; d++) {
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.arc(xAt(d), yAt(arr[d]), 2.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    if (state.showMA) plotSeries(ma.f, "#C47B2B", 2.2, ma.nextF, false);
+    if (state.showES) plotSeries(es.f, "#1E7B74", 2.2, es.nextF, false);
+    if (state.showActual) plotSeries(y, "#1B365D", 2.5, null, true);
+
+    // Non-overlapping right-edge forecast labels
+    ctx.font = "bold 10.5px sans-serif";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    var maLblY = yAt(ma.nextF);
+    var esLblY = yAt(es.nextF);
+    if (state.showMA && state.showES && Math.abs(maLblY - esLblY) < 14) {
+      if (maLblY <= esLblY) { maLblY -= 7; esLblY += 7; }
+      else { esLblY -= 7; maLblY += 7; }
+    }
+    if (state.showMA) {
+      ctx.fillStyle = "#A16207";
+      ctx.fillText("MA: " + ma.nextF.toFixed(1), xAt(n) + 7, maLblY);
+    }
+    if (state.showES) {
+      ctx.fillStyle = "#115E59";
+      ctx.fillText("ES: " + es.nextF.toFixed(1), xAt(n) + 7, esLblY);
+    }
+
+    // Hover / touch crosshair
+    if (hoverIdx !== null && hoverIdx >= 0 && hoverIdx < totalPts) {
+      var hx = xAt(hoverIdx);
+      ctx.save();
+      ctx.strokeStyle = "rgba(27,54,93,0.45)";
+      ctx.lineWidth = 1;
+      if (ctx.setLineDash) ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(hx, pad.t);
+      ctx.lineTo(hx, h - pad.b);
+      ctx.stroke();
+      ctx.restore();
+      if (hoverIdx < n && state.showActual) {
+        ctx.fillStyle = "#B23A48";
+        ctx.beginPath();
+        ctx.arc(hx, yAt(y[hoverIdx]), 5.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
+    }
+
+    // Axes frame
+    ctx.strokeStyle = "#94A3B8";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(pad.l, pad.t);
+    ctx.lineTo(pad.l, h - pad.b);
+    ctx.lineTo(w - pad.r, h - pad.b);
+    ctx.stroke();
+
+    state.chartMeta = {
+      pad: pad,
+      pw: pw,
+      totalPts: totalPts,
+      y: y,
+      labels: allLabels,
+      ma: ma,
+      es: es,
+      w: w
+    };
+  }
+
+  function drawCorrelogram(canvasId, values, ci, cssHeight) {
+    var canvas = byId(canvasId);
+    var setup = prepCanvas(canvas, cssHeight || 200);
+    if (!setup) return;
+    var ctx = setup.ctx, w = setup.w, h = setup.h;
+
+    var pad = { l: 42, r: 14, t: 18, b: 30 };
+    var pw = Math.max(80, w - pad.l - pad.r);
+    var ph = Math.max(80, h - pad.t - pad.b);
+    function yAt(v) { return pad.t + ((1 - v) / 2) * ph; }
+    var zeroY = yAt(0);
+    var slotW = pw / values.length;
+
+    // Grid lines
+    var ticks = [-1.0, -0.5, 0, 0.5, 1.0];
+    ctx.font = "10.5px sans-serif";
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+    for (var t = 0; t < ticks.length; t++) {
+      var val = ticks[t];
+      var yy = yAt(val);
+      ctx.strokeStyle = val === 0 ? "#475569" : "#E2E8F0";
+      ctx.lineWidth = val === 0 ? 1.2 : 1;
+      ctx.beginPath();
+      ctx.moveTo(pad.l, yy);
+      ctx.lineTo(w - pad.r, yy);
+      ctx.stroke();
+      ctx.fillStyle = "#64748B";
+      ctx.fillText(val.toFixed(1), pad.l - 6, yy);
+    }
+
+    // Confidence bands
+    var ciTop = yAt(ci), ciBot = yAt(-ci);
+    ctx.fillStyle = "rgba(59, 110, 140, 0.08)";
+    ctx.fillRect(pad.l, ciTop, pw, ciBot - ciTop);
+    ctx.save();
+    if (ctx.setLineDash) ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = "#3B6E8C";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(pad.l, ciTop);
+    ctx.lineTo(w - pad.r, ciTop);
+    ctx.moveTo(pad.l, ciBot);
+    ctx.lineTo(w - pad.r, ciBot);
+    ctx.stroke();
+    ctx.restore();
+
+    // Lag bars
+    for (var i = 0; i < values.length; i++) {
+      var v = values[i];
+      var cx = pad.l + (i + 0.5) * slotW;
+      var bw = Math.min(18, slotW * 0.52);
+      var isSig = Math.abs(v) > ci;
+      ctx.fillStyle = isSig ? "#B23A48" : "#1B365D";
+      var top = v >= 0 ? yAt(v) : zeroY;
+      var barH = Math.max(2, Math.abs(yAt(v) - zeroY));
+      ctx.fillRect(cx - bw / 2, top, bw, barH);
+
+      if (Math.abs(v) >= 0.25) {
+        ctx.fillStyle = isSig ? "#8E1F2A" : "#334155";
+        ctx.font = "bold 9.5px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = v >= 0 ? "bottom" : "top";
+        ctx.fillText(v.toFixed(2), cx, v >= 0 ? top - 2 : top + barH + 2);
+      }
+
+      ctx.fillStyle = "#64748B";
+      ctx.font = "10.5px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      ctx.fillText(String(i + 1), cx, h - pad.b + 7);
+    }
+
+    ctx.fillStyle = "#64748B";
+    ctx.font = "10px sans-serif";
+    ctx.textAlign = "right";
+    ctx.textBaseline = "bottom";
+    ctx.fillText("Lag k", w - pad.r, h - 1);
+  }
+
+  function renderTable(y, labels, nextLabel, ma, es) {
+    var tbody = byId("dataTableBody");
+    var html = "";
+    for (var i = 0; i < y.length; i++) {
+      var mVal = ma.f[i] === null ? "—" : ma.f[i].toFixed(2);
+      var mErr = ma.f[i] === null ? "—" : (y[i] - ma.f[i]).toFixed(2);
+      var eVal = es.f[i] === null ? "—" : es.f[i].toFixed(2);
+      var eErr = es.f[i] === null ? "—" : (y[i] - es.f[i]).toFixed(2);
+      html += "<tr><td>" + labels[i] + "</td><td>" + y[i].toFixed(2) + "</td><td>" + mVal + "</td><td>" + mErr + "</td><td>" + eVal + "</td><td>" + eErr + "</td></tr>";
+    }
+    html += '<tr class="next-row"><td>' + nextLabel + " (Fcst)</td><td>—</td><td>" + ma.nextF.toFixed(2) + "</td><td>—</td><td>" + es.nextF.toFixed(2) + "</td><td>—</td></tr>";
+    tbody.innerHTML = html;
+  }
+
+  function updateLab() {
+    var ser = getActiveSeries();
+    var y = ser.y;
+    var ma = calcMA(y, state.k);
+    var es = calcES(y, state.alpha);
+    var acfs = calcACF(y, 12);
+    var pacfs = calcPACF(acfs);
+    var ci = 1.96 / Math.sqrt(y.length);
+
+    // Split-half stationarity heuristic
+    var mid = Math.floor(y.length / 2);
+    var m1 = mean(y.slice(0, mid));
+    var m2 = mean(y.slice(mid));
+    var mu = mean(y);
+    var sumVar = 0;
+    for (var i = 0; i < y.length; i++) sumVar += (y[i] - mu) * (y[i] - mu);
+    var sd = Math.sqrt(sumVar / Math.max(1, y.length - 1));
+    var driftRatio = sd > 0 ? Math.abs(m2 - m1) / sd : 0;
+    var isNonStat = (acfs[0] > 0.65 && acfs[1] > 0.50) || driftRatio > 0.85;
+    var hasSeasonSpike = Math.abs(acfs[11]) > ci && state.ds === "festive";
+
+    // Readouts
+    byId("alphaVal").textContent = state.alpha.toFixed(2);
+    byId("kVal").textContent = "k = " + state.k;
+    byId("ciLabel").textContent = "95% CI Band: ±" + ci.toFixed(2) + " (1.96 / √" + y.length + ")";
+    byId("mainChartTitle").textContent = (state.diff === 0 ? "Sales Series" : "1st-Differenced Series (ΔYₜ)") + " & One-Step-Ahead Forecasts (" + ser.unitLabel + ")";
+    byId("thActual").textContent = "Actual (" + ser.unitLabel + ")";
+
+    // KPIs
+    var badgeEl = byId("kpiStatBadge");
+    if (isNonStat) {
+      badgeEl.innerHTML = '<span class="badge badge-red">Likely Non-Stationary</span>';
+    } else if (hasSeasonSpike) {
+      badgeEl.innerHTML = '<span class="badge badge-amber">Seasonal Spike (Lag 12)</span>';
+    } else {
+      badgeEl.innerHTML = '<span class="badge badge-green">Likely Stationary</span>';
+    }
+    byId("kpiStatSub").textContent = "1H Mean: " + m1.toFixed(2) + " | 2H Mean: " + m2.toFixed(2);
+
+    byId("kpiMALbl").textContent = "MA(" + state.k + ") RMSE";
+    byId("kpiMARmse").textContent = ma.rmse.toFixed(2);
+    byId("kpiMASub").textContent = "Bias: " + signedNum(ma.bias, 2) + " · Next (" + ser.nextLabel + "): " + ma.nextF.toFixed(1);
+
+    byId("kpiESLbl").textContent = "ES(" + state.alpha.toFixed(2) + ") RMSE";
+    byId("kpiESRmse").textContent = es.rmse.toFixed(2);
+    byId("kpiESSub").textContent = "Bias: " + signedNum(es.bias, 2) + " · Next (" + ser.nextLabel + "): " + es.nextF.toFixed(1);
+
+    byId("kpiBest").textContent = es.rmse < ma.rmse ? "ES(" + state.alpha.toFixed(2) + ")" : "MA(" + state.k + ")";
+    byId("kpiBiasNote").textContent = (state.diff === 0 && ma.mape !== null)
+      ? "MAPE: MA " + ma.mape.toFixed(1) + "% vs ES " + es.mape.toFixed(1) + "%"
+      : "MAE: MA " + ma.mae.toFixed(2) + " vs ES " + es.mae.toFixed(2);
+
+    // Insight box
+    var enEl = byId("insightEn");
+    var bnEl = byId("insightBn");
+    if (state.diff === 0 && isNonStat) {
+      enEl.innerHTML = "<strong>Why both forecasts lag:</strong> Because this series is <strong>non-stationary</strong> (1st-half mean " + m1.toFixed(1) + " vs 2nd-half " + m2.toFixed(1) + "; ACF lag 1 = " + acfs[0].toFixed(2) + "), simple MA(" + state.k + ") and ES(" + state.alpha.toFixed(2) + ") constantly chase yesterday's level—creating positive bias (MA " + signedNum(ma.bias, 2) + ", ES " + signedNum(es.bias, 2) + "). Click <strong>1st Diff (ΔYₜ, d=1)</strong> to remove the trend and inspect the ACF reset.";
+      bnEl.textContent = "বাংলা সারসংক্ষেপ: এই সময়-সারণীটি অস্থিতিশীল (Non-Stationary), তাই গড় (Mean) ক্রমাগত বাড়ছে। সরল MA বা ES সবসময় পিছিয়ে থাকে (lag করে) এবং ভুল (Bias/RMSE) বেড়ে যায়। ট্রেন্ড সরাতে '1st Diff (ΔYₜ, d=1)' বাটনে ক্লিক করে ACF দেখুন।";
+    } else if (state.diff === 1 && state.ds === "festive") {
+      enEl.innerHTML = "<strong>Seasonal pattern exposed after differencing:</strong> First differencing removed the upward trend, but notice the sharp red spike at <strong>Lag 12 (ACF = " + acfs[11].toFixed(2) + ")</strong> caused by the repeating October festive surge. In EViews/RStudio, this signals adding a <strong>seasonal component (SARIMA)</strong> with period s = 12.";
+      bnEl.textContent = "বাংলা সারসংক্ষেপ: ১ম পার্থক্য (1st Differencing) করায় সাধারণ ট্রেন্ড চলে গেছে, কিন্তু প্রতি বছর অক্টোবর মাসের উৎসবের কারণে Lag 12-এ বড় স্পাইক দেখা যাচ্ছে — এটি মৌসুমী ARIMA (SARIMA) মডেলের সংকেত।";
+    } else if (state.diff === 1) {
+      enEl.innerHTML = "<strong>Effect of 1st-order differencing (d = 1):</strong> The half-means now match closely (" + m1.toFixed(2) + " vs " + m2.toFixed(2) + "), and the long positive ACF decay has vanished. This visual reset explains why Box-Jenkins ARIMA tests stationarity first (ADF test, Unit IV) before estimating AR/MA terms.";
+      bnEl.textContent = "বাংলা সারসংক্ষেপ: 1st Differencing করার পর ডেটার গড় স্থির হয়েছে এবং ACF-এর দীর্ঘ ধীর পতন বন্ধ হয়েছে। এজন্যই ARIMA করার আগে ADF (Unit Root) পরীক্ষা করে স্থিতিশীলতা যাচাই করা আবশ্যক।";
+    } else {
+      enEl.innerHTML = "<strong>Stationary baseline:</strong> With a roughly constant mean (" + m1.toFixed(1) + " vs " + m2.toFixed(1) + ") and ACF spikes mostly inside ±" + ci.toFixed(2) + ", both smoothing methods stay unbiased (Bias ≈ 0). Lower α averages out random noise better; raising α makes ES react faster to recent shocks.";
+      bnEl.textContent = "বাংলা সারসংক্ষেপ: ডেটাটির গড় (Mean) প্রায় স্থির এবং ACF-এর মান ±সীমার ভেতরে থাকায় এটি স্থিতিশীল (Stationary)। তাই MA ও ES দুটি পদ্ধতিই পক্ষপাতহীন (Unbiased) পূর্বাভাস দিচ্ছে।";
+    }
+
+    drawMainChart(null);
+    drawCorrelogram("acfCanvas", acfs, ci, 200);
+    drawCorrelogram("pacfCanvas", pacfs, ci, 200);
+    renderTable(y, ser.labels, ser.nextLabel, ma, es);
+  }
+
+  function drawDrill() {
+    var key = state.drillMode === "explore" ? state.drillPreset : state.quizTarget;
+    var p = DRILL_PATTERNS[key];
+    drawCorrelogram("drillAcfCanvas", p.acf, p.ci, 220);
+    drawCorrelogram("drillPacfCanvas", p.pacf, p.ci, 220);
+
+    var exBox = byId("drillExplain");
+    if (state.drillMode === "quiz" && !state.quizAnswered) {
+      addClass(exBox, "hidden");
+    } else {
+      removeClass(exBox, "hidden");
+      byId("drillExplainEn").innerHTML = p.explainEn;
+      byId("drillExplainBn").textContent = p.explainBn;
+    }
+  }
+
+  function pickNextQuiz() {
+    var keys = ["ar1", "ma1", "wn", "rw"];
+    var next = keys[Math.floor(Math.random() * keys.length)];
+    if (next === state.quizTarget) next = keys[(keys.indexOf(next) + 1) % keys.length];
+    state.quizTarget = next;
+    state.quizAnswered = false;
+    addClass(byId("quizFeedback"), "hidden");
+    drawDrill();
+  }
+
+  function handlePointerMove(clientX, clientY) {
+    var meta = state.chartMeta;
+    var mainCanvas = byId("mainCanvas");
+    var tooltip = byId("mainTooltip");
+    if (!meta || !mainCanvas || !tooltip) return;
+
+    var rect = mainCanvas.getBoundingClientRect();
+    var mx = clientX - rect.left;
+    var rel = (mx - meta.pad.l) / meta.pw;
+    var idx = Math.round(rel * (meta.totalPts - 1));
+
+    if (idx < 0 || idx >= meta.totalPts) {
+      removeClass(tooltip, "visible");
+      drawMainChart(null);
+      return;
+    }
+
+    drawMainChart(idx);
+    var n = meta.y.length;
+    var body = "<strong>" + meta.labels[idx] + "</strong>";
+    if (idx < n) {
+      body += "<br>Actual: <b>" + meta.y[idx].toFixed(2) + "</b>";
+      if (meta.ma.f[idx] !== null) body += "<br>MA(" + state.k + "): " + meta.ma.f[idx].toFixed(2) + " (err " + (meta.y[idx] - meta.ma.f[idx]).toFixed(2) + ")";
+      if (meta.es.f[idx] !== null) body += "<br>ES(" + state.alpha.toFixed(2) + "): " + meta.es.f[idx].toFixed(2) + " (err " + (meta.y[idx] - meta.es.f[idx]).toFixed(2) + ")";
+    } else {
+      body += "<br>MA(" + state.k + ") Forecast: <b>" + meta.ma.nextF.toFixed(2) + "</b>";
+      body += "<br>ES(" + state.alpha.toFixed(2) + ") Forecast: <b>" + meta.es.nextF.toFixed(2) + "</b>";
+    }
+    tooltip.innerHTML = body;
+    var tx = mx > meta.w * 0.65 ? mx - 175 : mx + 14;
+    var ty = Math.max(8, (clientY - rect.top) - 34);
+    tooltip.style.left = Math.max(6, tx) + "px";
+    tooltip.style.top = ty + "px";
+    addClass(tooltip, "visible");
+  }
+
+  function exportCSV() {
+    var ser = getActiveSeries();
+    var y = ser.y;
+    var ma = calcMA(y, state.k);
+    var es = calcES(y, state.alpha);
+    var rows = [["Period", "Actual", "MA_" + state.k, "MA_Error", "ES_" + state.alpha.toFixed(2), "ES_Error"]];
+    for (var i = 0; i < y.length; i++) {
+      rows.push([
+        ser.labels[i],
+        y[i].toFixed(2),
+        ma.f[i] === null ? "" : ma.f[i].toFixed(2),
+        ma.f[i] === null ? "" : (y[i] - ma.f[i]).toFixed(2),
+        es.f[i] === null ? "" : es.f[i].toFixed(2),
+        es.f[i] === null ? "" : (y[i] - es.f[i]).toFixed(2)
+      ]);
+    }
+    rows.push([ser.nextLabel, "", ma.nextF.toFixed(2), "", es.nextF.toFixed(2), ""]);
+    var csv = "";
+    for (var r = 0; r < rows.length; r++) {
+      csv += rows[r].join(",") + (r < rows.length - 1 ? "\n" : "");
+    }
+    var filename = "MBA309C_" + state.ds + "_" + (state.diff ? "diff1" : "level") + "_forecast.csv";
+
+    try {
+      var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    } catch (err) {
+      var a2 = document.createElement("a");
+      a2.href = "data:text/csv;charset=utf-8," + encodeURIComponent(csv);
+      a2.download = filename;
+      document.body.appendChild(a2);
+      a2.click();
+      document.body.removeChild(a2);
+    }
+  }
+
+  function init() {
+    var mainCanvas = byId("mainCanvas");
+    var tooltip = byId("mainTooltip");
+
+    // Pointer / Mouse / Touch tooltip events
+    if (window.PointerEvent) {
+      mainCanvas.addEventListener("pointermove", function (e) { handlePointerMove(e.clientX, e.clientY); });
+      mainCanvas.addEventListener("pointerdown", function (e) { handlePointerMove(e.clientX, e.clientY); });
+      mainCanvas.addEventListener("pointerleave", function () { removeClass(tooltip, "visible"); drawMainChart(null); });
+    } else {
+      mainCanvas.addEventListener("mousemove", function (e) { handlePointerMove(e.clientX, e.clientY); });
+      mainCanvas.addEventListener("mouseleave", function () { removeClass(tooltip, "visible"); drawMainChart(null); });
+      mainCanvas.addEventListener("touchstart", function (e) { if (e.touches && e.touches[0]) handlePointerMove(e.touches[0].clientX, e.touches[0].clientY); });
+      mainCanvas.addEventListener("touchmove", function (e) { if (e.touches && e.touches[0]) handlePointerMove(e.touches[0].clientX, e.touches[0].clientY); });
+    }
+
+    // Tabs
+    var tabBtns = document.querySelectorAll(".tab-btn");
+    for (var i = 0; i < tabBtns.length; i++) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          for (var j = 0; j < tabBtns.length; j++) removeClass(tabBtns[j], "active");
+          addClass(btn, "active");
+          state.activeTab = btn.getAttribute("data-tab");
+          toggleClass(byId("tab-lab"), "hidden", state.activeTab !== "lab");
+          toggleClass(byId("tab-drill"), "hidden", state.activeTab !== "drill");
+          if (state.activeTab === "lab") updateLab();
+          else drawDrill();
+        });
+      })(tabBtns[i]);
+    }
+
+    // Bilingual Toggle
+    byId("langToggle").addEventListener("click", function () {
+      state.bilingual = !state.bilingual;
+      toggleClass(document.body, "bilingual", state.bilingual);
+      toggleClass(this, "active", state.bilingual);
+    });
+
+    // Dataset Buttons
+    var dsBtns = document.querySelectorAll("#datasetBtns .seg-btn");
+    for (i = 0; i < dsBtns.length; i++) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          for (var j = 0; j < dsBtns.length; j++) removeClass(dsBtns[j], "active");
+          addClass(btn, "active");
+          state.ds = btn.getAttribute("data-ds");
+          updateLab();
+        });
+      })(dsBtns[i]);
+    }
+
+    // Diff Buttons
+    var diffBtns = document.querySelectorAll("#diffBtns .toggle-btn");
+    for (i = 0; i < diffBtns.length; i++) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          for (var j = 0; j < diffBtns.length; j++) removeClass(diffBtns[j], "active");
+          addClass(btn, "active");
+          state.diff = Number(btn.getAttribute("data-diff"));
+          updateLab();
+        });
+      })(diffBtns[i]);
+    }
+
+    // Sliders & Checkboxes
+    byId("alphaSlider").addEventListener("input", function () { state.alpha = Number(this.value); updateLab(); });
+    byId("kSlider").addEventListener("input", function () { state.k = Number(this.value); updateLab(); });
+    byId("chkActual").addEventListener("change", function () { state.showActual = this.checked; drawMainChart(null); });
+    byId("chkMA").addEventListener("change", function () { state.showMA = this.checked; drawMainChart(null); });
+    byId("chkES").addEventListener("change", function () { state.showES = this.checked; drawMainChart(null); });
+
+    // Action Buttons
+    byId("btnShock").addEventListener("click", function () {
+      state.raw[state.ds] = generateSample(state.ds);
+      updateLab();
+    });
+
+    byId("btnReset").addEventListener("click", function () {
+      state.raw.stationary = DEFAULT_DATA.stationary.slice(0);
+      state.raw.nonstationary = DEFAULT_DATA.nonstationary.slice(0);
+      state.raw.festive = DEFAULT_DATA.festive.slice(0);
+      state.alpha = 0.40;
+      state.k = 3;
+      state.diff = 0;
+      state.showActual = true;
+      state.showMA = true;
+      state.showES = true;
+      byId("alphaSlider").value = "0.40";
+      byId("kSlider").value = "3";
+      byId("chkActual").checked = true;
+      byId("chkMA").checked = true;
+      byId("chkES").checked = true;
+      for (var d = 0; d < diffBtns.length; d++) {
+        toggleClass(diffBtns[d], "active", diffBtns[d].getAttribute("data-diff") === "0");
+      }
+      updateLab();
+    });
+
+    byId("btnCSV").addEventListener("click", exportCSV);
+
+    byId("toggleTableBtn").addEventListener("click", function () {
+      var isHidden = toggleClass(byId("dataTableWrap"), "hidden");
+      this.textContent = isHidden ? "Show Table" : "Hide Table";
+    });
+
+    // Drill Mode
+    byId("drillExploreBtn").addEventListener("click", function () {
+      state.drillMode = "explore";
+      addClass(this, "btn-primary");
+      removeClass(byId("drillQuizBtn"), "btn-primary");
+      removeClass(byId("exploreBar"), "hidden");
+      addClass(byId("quizBar"), "hidden");
+      drawDrill();
+    });
+
+    byId("drillQuizBtn").addEventListener("click", function () {
+      state.drillMode = "quiz";
+      addClass(this, "btn-primary");
+      removeClass(byId("drillExploreBtn"), "btn-primary");
+      addClass(byId("exploreBar"), "hidden");
+      removeClass(byId("quizBar"), "hidden");
+      pickNextQuiz();
+    });
+
+    byId("printCheatBtn").addEventListener("click", function () {
+      window.print();
+    });
+
+    var presetBtns = document.querySelectorAll(".drill-preset");
+    for (i = 0; i < presetBtns.length; i++) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          for (var j = 0; j < presetBtns.length; j++) removeClass(presetBtns[j], "btn-primary");
+          addClass(btn, "btn-primary");
+          state.drillPreset = btn.getAttribute("data-preset");
+          drawDrill();
+        });
+      })(presetBtns[i]);
+    }
+
+    var ansBtns = document.querySelectorAll(".quiz-ans");
+    for (i = 0; i < ansBtns.length; i++) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          if (state.quizAnswered) return;
+          state.quizAnswered = true;
+          state.quizTotal += 1;
+          var fb = byId("quizFeedback");
+          removeClass(fb, "hidden");
+          removeClass(fb, "ok");
+          removeClass(fb, "no");
+          if (btn.getAttribute("data-ans") === state.quizTarget) {
+            state.quizScore += 1;
+            addClass(fb, "ok");
+            fb.textContent = "Correct! " + DRILL_PATTERNS[state.quizTarget].name;
+          } else {
+            addClass(fb, "no");
+            fb.textContent = "Not quite — correct answer is: " + DRILL_PATTERNS[state.quizTarget].name;
+          }
+          byId("quizScore").textContent = "Score: " + state.quizScore + " / " + state.quizTotal;
+          drawDrill();
+        });
+      })(ansBtns[i]);
+    }
+
+    byId("quizNextBtn").addEventListener("click", pickNextQuiz);
+
+    // Safe ResizeObserver + window resize fallback
+    var resizeTimer = null;
+    function scheduleRedraw() {
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        if (state.activeTab === "lab") updateLab();
+        else drawDrill();
+      }, 100);
+    }
+
+    window.addEventListener("resize", scheduleRedraw);
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(scheduleRedraw);
+      ro.observe(document.body);
+    }
+
+    // Initial render
+    updateLab();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
