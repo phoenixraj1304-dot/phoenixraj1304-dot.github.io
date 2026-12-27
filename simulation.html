@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MBA-309C | Interactive Forecasting & Stationarity Explorer</title>
+  <style>
+    :root {
+      --navy: #1B365D;
+      --navy-dark: #122440;
+      --steel: #3B6E8C;
+      --teal: #1E7B74;
+      --ochre: #C47B2B;
+      --crimson: #B23A48;
+      --green-bg: #E6F4EC;
+      --green-fg: #1A5E37;
+      --amber-bg: #FEF3DC;
+      --amber-fg: #8C5800;
+      --red-bg: #FCE8E8;
+      --red-fg: #8E1F2A;
+      --bg: #F4F6F9;
+      --card: #FFFFFF;
+      --ink: #1F2937;
+      --muted: #526071;
+      --line: #DCE3EC;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.04);
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", "Kohinoor Bangla", "Nirmala UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.48;
+    }
+
+    /* Header */
+    .topbar {
+      background: linear-gradient(120deg, var(--navy-dark), var(--navy) 55%, var(--steel));
+      color: #fff;
+      padding: 16px 20px;
+      border-bottom: 3px solid var(--ochre);
+    }
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand small {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #FCD34D;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(18px, 2.6vw, 24px);
+      font-weight: 700;
+    }
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-link, .pill-btn {
+      border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .nav-link:hover, .pill-btn:hover { background: rgba(255,255,255,0.22); }
+    .pill-btn.active {
+      background: #F59E0B;
+      border-color: #F59E0B;
+      color: #111827;
+    }
+
+    /* Container & Mode Tabs */
+    .container {
+      max-width: 1220px;
+      margin: 18px auto 36px;
+      padding: 0 16px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .hidden { display: none !important; }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .card-title {
+      margin: 0 0 10px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 940px) {
+      .lab-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Controls */
+    .ctrl-group {
+      padding-bottom: 13px;
+      margin-bottom: 13px;
+      border-bottom: 1px solid var(--line);
+    }
+    .ctrl-group:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .ctrl-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .ctrl-val {
+      background: #EBF2F7;
+      color: var(--navy);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+    }
+    .seg-btns {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+    .seg-btn {
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: #F8FAFC;
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .seg-btn span {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+    .seg-btn.active {
+      background: #EBF3F9;
+      border-color: var(--steel);
+      color: var(--navy);
+      box-shadow: inset 3px 0 0 var(--navy);
+    }
+    .toggle-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .toggle-btn {
+      padding: 7px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: #F8FAFC;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .toggle-btn.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--navy);
+      cursor: pointer;
+    }
+    .range-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .chk-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .chk-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+    .swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .btn {
+      padding: 7px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { background: #F1F5F9; }
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .btn-primary:hover { background: var(--navy-dark); }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 720px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .kpi {
+      background: #F8FAFC;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--navy);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .kpi.ma { border-left-color: var(--ochre); }
+    .kpi.es { border-left-color: var(--teal); }
+    .kpi.best { border-left-color: var(--crimson); }
+    .kpi .k-lbl {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .kpi .k-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 2px 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi .k-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge-green { background: var(--green-bg); color: var(--green-fg); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber-fg); }
+    .badge-red { background: var(--red-bg); color: var(--red-fg); }
+
+    /* Charts */
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+    }
+    .tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: rgba(18, 36, 64, 0.94);
+      color: #fff;
+      font-size: 11.5px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+      line-height: 1.45;
+      white-space: nowrap;
+      z-index: 20;
+      opacity: 0;
+      transition: opacity 0.1s ease;
+    }
+    .tooltip.visible { opacity: 1; }
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+      align-items: center;
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .line-sw {
+      width: 18px;
+      height: 3px;
+      display: inline-block;
+      border-radius: 2px;
+    }
+
+    /* Insight Box */
+    .insight {
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-left: 4px solid var(--steel);
+      border-radius: 8px;
+      padding: 11px 14px;
+      font-size: 13px;
+      color: #1E3A5F;
+      margin-top: 12px;
+    }
+    .insight strong { color: var(--navy); }
+    .bn-note {
+      display: none;
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed #93C5FD;
+      font-size: 12.5px;
+      color: #1E40AF;
+    }
+    body.bilingual .bn-note { display: block; }
+    body.bilingual .bn-inline { display: inline; }
+    .bn-inline { display: none; font-weight: 500; color: var(--steel); }
+
+    /* Dual Correlograms */
+    .dual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 780px) {
+      .dual-grid { grid-template-columns: 1fr; }
+    }
+    .sub-chart-box {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #FCFDFF;
+    }
+    .sub-chart-box h4 {
+      margin: 0 0 6px;
+      font-size: 12.5px;
+      color: var(--navy);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Lab Tasks */
+    .task-item {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #FAFBFD;
+    }
+    .task-item label {
+      display: flex;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .task-item input[type="text"] {
+      width: 100%;
+      margin-top: 6px;
+      padding: 6px 8px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      font-size: 12px;
+      font-family: inherit;
+    }
+
+    /* Tables */
+    .table-scroll {
+      max-height: 310px;
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      padding: 7px 9px;
+      border-bottom: 1px solid var(--line);
+      text-align: center;
+    }
+    th {
+      background: var(--navy);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      font-size: 11.5px;
+      z-index: 2;
+    }
+    tr:nth-child(even) td { background: #F8FAFC; }
+    tr.next-row td {
+      background: var(--amber-bg);
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .left { text-align: left; }
+
+    /* Matching Drill */
+    .drill-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .quiz-box {
+      background: #F8FAFC;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .quiz-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .feedback {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .feedback.ok { background: var(--green-bg); color: var(--green-fg); }
+    .feedback.no { background: var(--red-bg); color: var(--red-fg); }
+    .muted-small { font-size: 11.5px; color: var(--muted); }
+
+    footer {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      padding: 10px 16px 24px;
+    }
+
+    @media print {
+      .topbar, .tabs, .no-print, footer { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; border: 1px solid #999; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <small>MBA-309C · Business Forecasting Using IT & ITES · Sunrise College</small>
+      <h1>Interactive Forecasting & Stationarity Explorer <span class="bn-inline">(পূর্বাভাস ও স্থিতিশীলতা ল্যাব)</span></h1>
+    </div>
+    <div class="nav-actions">
+      <button id="langToggle" class="pill-btn" type="button" title="Show Bengali–English concept anchors">English / বাংলা–EN</button>
+      <a class="nav-link" href="index.html">Course Portal</a>
+      <a class="nav-link" href="index-bn.html">বাংলা পোর্টাল</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="tabs no-print">
+    <button class="tab-btn active" data-tab="lab" type="button">1. Forecasting & Stationarity Lab (Unit III–IV)</button>
+    <button class="tab-btn" data-tab="drill" type="button">2. ACF / PACF Matching Drill & Cheat Sheet (Unit III)</button>
+  </div>
+
+  <!-- ===================== TAB 1: FORECASTING LAB ===================== -->
+  <section id="tab-lab">
+    <div class="lab-grid">
+      <!-- Controls Panel -->
+      <aside class="card no-print">
+        <h3 class="card-title">Simulation Controls</h3>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label">Sales Dataset <span class="bn-inline">(সময়-সারণী)</span></div>
+          <div class="seg-btns" id="datasetBtns">
+            <button class="seg-btn active" data-ds="stationary" type="button">
+              Stationary Sales (Constant Mean)
+              <span>Mean ≈ ₹50L · Stable variance · No trend</span>
+            </button>
+            <button class="seg-btn" data-ds="nonstationary" type="button">
+              Non-Stationary Sales (Upward Trend)
+              <span>Steady growth ₹31L → ₹102L · Unit root feel</span>
+            </button>
+            <button class="seg-btn" data-ds="festive" type="button">
+              Festive Seasonal + Trend (BLR Retail)
+              <span>Upward trend + October Puja spikes (M10, M22, M34)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label">Series View <span class="bn-inline">(রূপান্তর)</span></div>
+          <div class="toggle-row" id="diffBtns">
+            <button class="toggle-btn active" data-diff="0" type="button">Original Level (Yₜ)</button>
+            <button class="toggle-btn" data-diff="1" type="button">1st Diff (ΔYₜ, d=1)</button>
+          </div>
+          <p class="muted-small" style="margin:6px 0 0;">
+            Switch to <strong>1st Diff (ΔYₜ = Yₜ − Yₜ₋₁)</strong> to observe how differencing removes trend before ARIMA modeling.
+          </p>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label">
+            <span>Exponential Smoothing (α)</span>
+            <span class="ctrl-val" id="alphaVal">0.40</span>
+          </div>
+          <input id="alphaSlider" type="range" min="0.10" max="0.90" step="0.05" value="0.40" />
+          <div class="range-ticks"><span>0.10 (Smooth)</span><span>0.50</span><span>0.90 (Reactive)</span></div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label">
+            <span>Moving Average Window (k)</span>
+            <span class="ctrl-val" id="kVal">k = 3</span>
+          </div>
+          <input id="kSlider" type="range" min="2" max="6" step="1" value="3" />
+          <div class="range-ticks"><span>k=2</span><span>k=3</span><span>k=4</span><span>k=5</span><span>k=6</span></div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label">Visible Curves</div>
+          <div class="chk-row">
+            <label><input type="checkbox" id="chkActual" checked /> <span class="swatch" style="background:var(--navy);"></span>Actual</label>
+            <label><input type="checkbox" id="chkMA" checked /> <span class="swatch" style="background:var(--ochre);"></span>MA(k)</label>
+            <label><input type="checkbox" id="chkES" checked /> <span class="swatch" style="background:var(--teal);"></span>ES(α)</label>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="btn-row">
+            <button id="btnShock" class="btn" type="button">New Random Sample</button>
+            <button id="btnReset" class="btn" type="button">Reset Defaults</button>
+            <button id="btnCSV" class="btn btn-primary" type="button">Export CSV</button>
+          </div>
+        </div>
+
+        <!-- Guided Week 5 Tasks (Action A1) -->
+        <div class="ctrl-group">
+          <div class="ctrl-label">Week 5 Guided Lab Tasks (CO3)</div>
+          <div class="task-item">
+            <label><input type="checkbox" id="t1" /> Task 1: Compare bias on Stationary vs. Non-Stationary</label>
+            <input type="text" placeholder="Note what happened to RMSE & Bias..." />
+          </div>
+          <div class="task-item">
+            <label><input type="checkbox" id="t2" /> Task 2: Drag α from 0.15 → 0.85 on Trending Sales</label>
+            <input type="text" placeholder="Which α reduced lag most? Why?" />
+          </div>
+          <div class="task-item">
+            <label><input type="checkbox" id="t3" /> Task 3: Toggle 1st Diff (ΔYₜ) & inspect ACF lag spikes</label>
+            <input type="text" placeholder="Did slow ACF decay disappear?" />
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Visual Panel -->
+      <div>
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="k-lbl">Diagnostic Heuristic</div>
+            <div class="k-val" id="kpiStatBadge" style="font-size:15px; margin:5px 0;">
+              <span class="badge badge-green">Likely Stationary</span>
+            </div>
+            <div class="k-sub" id="kpiStatSub">1H Mean: 49.96 | 2H Mean: 49.56</div>
+          </div>
+          <div class="kpi ma">
+            <div class="k-lbl" id="kpiMALbl">MA(3) RMSE</div>
+            <div class="k-val" id="kpiMARmse">—</div>
+            <div class="k-sub" id="kpiMASub">Next (M37): —</div>
+          </div>
+          <div class="kpi es">
+            <div class="k-lbl" id="kpiESLbl">ES(0.40) RMSE</div>
+            <div class="k-val" id="kpiESRmse">—</div>
+            <div class="k-sub" id="kpiESSub">Next (M37): —</div>
+          </div>
+          <div class="kpi best">
+            <div class="k-lbl">Lower-Error Method</div>
+            <div class="k-val" id="kpiBest">—</div>
+            <div class="k-sub" id="kpiBiasNote">Mean Bias (Act − Fcst)</div>
+          </div>
+        </div>
+
+        <!-- Primary Forecast Canvas Card -->
+        <div class="card">
+          <div class="card-title">
+            <span id="mainChartTitle">Sales Series & One-Step-Ahead Forecasts (₹ Lakhs)</span>
+            <span class="muted-small">Hover over chart for period details · Dashed tail = t+1 forecast</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="mainCanvas" height="330"></canvas>
+            <div id="mainTooltip" class="tooltip"></div>
+          </div>
+          <div class="legend-bar">
+            <span class="legend-item"><span class="line-sw" style="background:var(--navy);"></span>Actual Series</span>
+            <span class="legend-item"><span class="line-sw" style="background:var(--ochre);"></span>Moving Average MA(k)</span>
+            <span class="legend-item"><span class="line-sw" style="background:var(--teal);"></span>Exponential Smoothing ES(α)</span>
+            <span class="legend-item"><span class="line-sw" style="border-top:2px dashed #64748B; height:0;"></span>Series Mean (Level)</span>
+          </div>
+
+          <div class="insight" id="insightBox">
+            <div id="insightEn"></div>
+            <div class="bn-note" id="insightBn"></div>
+          </div>
+        </div>
+
+        <!-- Live Sample ACF & PACF Card -->
+        <div class="card">
+          <div class="card-title">
+            <span>Live Sample Correlograms: ACF & PACF (Lags 1–12) <span class="bn-inline">(স্ব-সহসম্বন্ধ ও আংশিক স্ব-সহসম্বন্ধ)</span></span>
+            <span class="muted-small" id="ciLabel">95% CI Band: ±0.33 (1.96 / √n)</span>
+          </div>
+          <div class="dual-grid">
+            <div class="sub-chart-box">
+              <h4><span>ACF — Autocorrelation</span><span class="muted-small">Identifies MA(q) / Non-Stationarity</span></h4>
+              <canvas id="acfCanvas" height="200"></canvas>
+            </div>
+            <div class="sub-chart-box">
+              <h4><span>PACF — Partial Autocorrelation</span><span class="muted-small">Identifies AR(p) Order</span></h4>
+              <canvas id="pacfCanvas" height="200"></canvas>
+            </div>
+          </div>
+          <p class="muted-small" style="margin:8px 0 0;">
+            <strong>Method note:</strong> Sample diagnostic indicator above compares half-means and lag-1/2 ACF persistence as an intuitive classroom heuristic. Confirm formal stationarity in <strong>EViews / RStudio</strong> using the Augmented Dickey-Fuller (ADF) and KPSS tests.
+          </p>
+        </div>
+
+        <!-- Collapsible Data Table -->
+        <div class="card">
+          <div class="card-title">
+            <span>Period-by-Period Data, Forecasts & Errors</span>
+            <button id="toggleTableBtn" class="btn no-print" type="button">Show Table</button>
+          </div>
+          <div id="dataTableWrap" class="table-scroll hidden">
+            <table>
+              <thead>
+                <tr>
+                  <th>Period</th>
+                  <th id="thActual">Actual (₹L)</th>
+                  <th>MA(k) Fcst</th>
+                  <th>MA Error</th>
+                  <th>ES(α) Fcst</th>
+                  <th>ES Error</th>
+                </tr>
+              </thead>
+              <tbody id="dataTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TAB 2: ACF/PACF MATCHING DRILL ===================== -->
+  <section id="tab-drill" class="hidden">
+    <div class="card">
+      <div class="
