@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>தொகுதி 2: புத்திசாலித்தனமான பட்ஜெட், வங்கி & UPI பாதுகாப்பு</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Noto Sans Tamil", sans-serif; line-height: 1.7; max-width: 900px; margin: 0 auto; padding: 20px; color: #1f2937; background: #f9fafb; }
+    header { background: #1e3a8a; color: white; padding: 24px; border-radius: 10px; margin-bottom: 24px; }
+    section { background: white; padding: 20px 24px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    h2 { color: #1e3a8a; border-bottom: 2px solid #e5e7eb; padding-bottom: 6px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border: 1px solid #d1d5db; padding: 10px; text-align: left; }
+    th { background: #eff6ff; }
+    .lang-btn { float: right; background: #fbbf24; color: #111827; padding: 6px 14px; border-radius: 6px; text-decoration: none; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="lang-btn" href="index.html">English Version</a>
+    <h1>தொகுதி 2: புத்திசாலித்தனமான பட்ஜெட், வங்கி & UPI பாதுகாப்பு</h1>
+    <p>நிதி எழுத்தறிவுப் பாடநெறி • கோயம்புத்தூர் பதிப்பு (வாரம் 2)</p>
+  </header>
+
+  <section>
+    <h2>கற்றல் விளைவுகள் (Learning Outcomes)</h2>
+    <ul>
+      <li><strong>50-30-20 விதியைப்</strong> பயன்படுத்தி மாதாந்திர வருமானத்தைத் திட்டமிடுதல் (50% தேவைகள், 30% விருப்பங்கள், 20% சேமிப்பு).</li>
+      <li>சேமிப்புக் கணக்குகளின் (ஜீரோ பேலன்ஸ் / BSBD vs சாதாரண கணக்கு) அடிப்படைகளை ஒப்பிடுதல்.</li>
+      <li>போலி UPI இணைப்புகள், QR குறியீடு மற்றும் OTP மோசடிகளைக் கண்டறிந்து தவிர்த்தல்.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>வாசிப்புப் பொருள் (Reading Material)</h2>
+    <ul>
+      <li><strong>50% தேவைகள் (Needs):</strong> வாடகை, உணவு, மளிகை, மின்சாரக் கட்டணம், பேருந்துப் பயண அட்டை.</li>
+      <li><strong>30% விருப்பங்கள் (Wants):</strong> திரைப்படம், வெளியிடங்களில் உணவு, ஷாப்பிங், OTT சந்தாக்கள்.</li>
+      <li><strong>20% சேமிப்பு (Savings):</strong> அவசரகால நிதி, அஞ்சல் அலுவலக/வங்கி RD.</li>
+    </ul>
+    <h3>RBI UPI & OTP பாதுகாப்பு விதிகள்</h3>
+    <ul>
+      <li><strong>PIN விதி:</strong> பணம் <em>அனுப்ப</em> மட்டுமே UPI PIN தேவை; பணம் <em>பெற</em> PIN தேவையில்லை.</li>
+      <li><strong>OTP விதி:</strong> வங்கிகள் ஒருபோதும் தொலைபேசியில் OTP அல்லது PIN கேட்காது.</li>
+      <li><strong>உதவி எண்:</strong> இணைய நிதி மோசடி நடந்தால் உடனே <strong>1930</strong> எண்ணை அழைக்கவும்.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>மாணவர் செயல்பாடு & வினாடி வினா</h2>
+    <p><strong>கோயம்புத்தூர் குடும்ப பட்ஜெட் (மாத வருமானம்: ₹30,000):</strong></p>
+    <table>
+      <tr><th>பிரிவு</th><th>இலக்கு</th><th>உதாரணச் செலவுகள்</th></tr>
+      <tr><td>தேவைகள் (50%)</td><td>₹15,000</td><td>வாடகை ₹8,000, மளிகை ₹4,500, மின்சாரம்/பஸ் ₹2,500</td></tr>
+      <tr><td>விருப்பங்கள் (30%)</td><td>₹9,000</td><td>உணவு/திரைப்படம் ₹4,000, மொபைல்/ஷாப்பிங் ₹5,000</td></tr>
+      <tr><td>சேமிப்பு (20%)</td><td>₹6,000</td><td>அவசரகால நிதி / RD ₹6,000</td></tr>
+    </table>
+    <p><strong>மாணவர்களுக்கான அறிவுறுத்தல்:</strong> பட்ஜெட் பணித்தாள் மற்றும் 10 கேள்வி வினாடி வினாவை (20 மதிப்பெண்கள்) <strong>வெள்ளிக்கிழமை</strong>க்குள் சமர்ப்பிக்கவும். 60%-க்கும் குறைவாக (12/20) மதிப்பெண் பெற்றவர்களுக்கு திங்கட்கிழமை (வாரம் 3) சிறப்புப் பயிற்சி வழங்கப்படும்.</p>
+  </section>
+</body>
+</html>
